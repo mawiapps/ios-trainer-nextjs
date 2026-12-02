@@ -35,7 +35,7 @@ export default function PrepModuleView() {
           <div className="progress-bar"><div style={{ width: `${percent}%` }} /></div>
         </div>
       )}
-      <div className="tabs" role="tablist" style={{ flexWrap: "wrap" }}>
+      <div className="tabs wrap" role="tablist">
         {TABS.map((k) => (
           <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{t(`prep.tab.${k}`)}</button>
         ))}
