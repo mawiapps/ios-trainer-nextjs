@@ -121,6 +121,8 @@
   "nav.modules": "Modules",
   "nav.path": "Learning path",
   "nav.extra": "Extra",
+  "nav.menu": "Menu",
+  "nav.close": "Close menu",
   "home.title": "iOS Trainer",
   "home.lead": "Short, interactive modules to go from zero to iOS architect. Each module has lessons, flashcards, practice and a quiz, and your progress is saved to the cloud.",
   "home.overall": "Overall progress: {percent}%",

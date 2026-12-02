@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { courses } from "@/data/courses/catalog";
@@ -13,6 +14,16 @@ export default function Sidebar() {
   const { t, locale, setLocale } = useI18n();
   const { progress, syncCode, sync } = useProgress();
   const content = useContent();
+  // En mobile la navegación es un cajón que se abre desde la barra superior.
+  const [open, setOpen] = useState(false);
+  useEffect(() => { setOpen(false); }, [path]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", onKey);
+    document.body.classList.add("no-scroll");
+    return () => { document.removeEventListener("keydown", onKey); document.body.classList.remove("no-scroll"); };
+  }, [open]);
   const item = (href: string, label: React.ReactNode, pct?: number, icon?: string) => (
     <Link key={href} href={href} className={`${path === href ? "active" : ""}${pct === 100 ? " done" : ""}`}>
       {icon && <span className="icon">{icon}</span>}
@@ -21,7 +32,14 @@ export default function Sidebar() {
     </Link>
   );
   return (
-    <aside className="sidebar">
+    <>
+    <header className="topbar">
+      <Link href="/" className="brand">iOS <span>Trainer</span></Link>
+      <button className="menu-btn" aria-label={t("nav.menu")} aria-expanded={open} aria-controls="sidebar" onClick={() => setOpen(true)}>☰</button>
+    </header>
+    {open && <div className="backdrop" onClick={() => setOpen(false)} />}
+    <aside id="sidebar" className={`sidebar${open ? " open" : ""}`}>
+      <button className="menu-btn close" aria-label={t("nav.close")} onClick={() => setOpen(false)}>✕</button>
       <div className="brand">iOS <span>Trainer</span></div>
       <div className="brand-sub">{t("brand.sub")}</div>
       <div className="lang" role="group" aria-label={t("lang.label")}>
@@ -39,5 +57,6 @@ export default function Sidebar() {
       </nav>
       <div className="account">{t("sync.yourCode")} <b>{syncCode}</b><br />{t(`sync.state.${sync}`)}</div>
     </aside>
+    </>
   );
 }
